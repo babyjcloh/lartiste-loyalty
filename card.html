@@ -15,23 +15,16 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: #0F2E6E;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      min-height: 100vh; min-height: 100dvh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
       padding: 24px 20px;
     }
 
-    /* LOGIN SCREEN */
     .login-wrap {
-      width: 100%;
-      max-width: 360px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
+      width: 100%; max-width: 360px;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 24px;
     }
 
     .login-logo {
@@ -41,40 +34,58 @@
       font-weight: 700; font-size: 30px; color: #0F2E6E; font-family: serif;
     }
 
-    .login-title {
-      font-size: 22px; font-weight: 700; color: #fff; text-align: center; letter-spacing: -0.3px;
-    }
-
-    .login-sub {
-      font-size: 13px; color: rgba(255,255,255,0.55); text-align: center; margin-top: -16px;
-    }
+    .login-title { font-size: 22px; font-weight: 700; color: #fff; text-align: center; }
+    .login-sub { font-size: 13px; color: rgba(255,255,255,0.55); text-align: center; margin-top: -16px; }
 
     .login-panel {
       background: rgba(255,255,255,0.08);
       border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 20px;
-      padding: 20px;
-      width: 100%;
+      border-radius: 20px; padding: 20px; width: 100%;
     }
 
-    .login-panel p {
-      font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 12px; text-align: center;
-    }
+    .login-panel p { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 12px; text-align: center; }
 
     input {
-      width: 100%; height: 48px;
-      border-radius: 12px;
+      width: 100%; height: 48px; border-radius: 12px;
       border: 1px solid rgba(255,255,255,0.2);
       font-size: 16px; padding: 0 14px;
-      color: #fff;
-      background: rgba(255,255,255,0.1);
-      margin-bottom: 10px;
-      outline: none;
-      transition: border 0.2s;
+      color: #fff; background: rgba(255,255,255,0.1);
+      margin-bottom: 10px; outline: none; transition: border 0.2s;
     }
-
     input:focus { border-color: #F0B429; }
     input::placeholder { color: rgba(255,255,255,0.35); }
+
+    /* prefix row */
+    .prefix-row {
+      display: flex; align-items: center;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px; overflow: hidden;
+      background: rgba(255,255,255,0.1);
+      transition: border 0.2s;
+    }
+    .prefix-row:focus-within { border-color: #F0B429; }
+
+    .prefix-label {
+      padding: 0 10px 0 14px;
+      font-size: 16px; font-weight: 700;
+      color: #F0B429;
+      height: 48px;
+      display: flex; align-items: center;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      white-space: nowrap; user-select: none;
+      background: rgba(240,180,41,0.12);
+    }
+
+    .prefix-row input {
+      border: none; border-radius: 0;
+      background: transparent;
+      flex: 1; height: 48px; margin: 0;
+      padding: 0 14px;
+      font-size: 22px; font-weight: 700;
+      letter-spacing: 3px; color: #fff;
+    }
+    .prefix-row input:focus { border: none; outline: none; }
 
     .btn-gold {
       width: 100%; height: 48px;
@@ -85,35 +96,18 @@
       display: flex; align-items: center; justify-content: center; gap: 8px;
       transition: opacity 0.2s, transform 0.1s;
     }
-
     .btn-gold:active { opacity: 0.85; transform: scale(0.98); }
 
-    .feedback {
-      font-size: 12px; text-align: center;
-      min-height: 18px; margin-top: 8px;
-      color: rgba(255,255,255,0.45);
-    }
+    .feedback { font-size: 12px; text-align: center; min-height: 18px; margin-top: 8px; color: rgba(255,255,255,0.45); }
     .feedback.ok { color: #5DCAA5; }
     .feedback.err { color: #F09595; }
 
-    .divider-text {
-      font-size: 11px; color: rgba(255,255,255,0.3);
-      text-align: center; margin: 4px 0;
-    }
+    .divider-text { font-size: 11px; color: rgba(255,255,255,0.3); text-align: center; margin: 4px 0; }
 
     /* CARD SCREEN */
-    .card-wrap {
-      width: 100%;
-      max-width: 360px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .card-wrap { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 16px; }
 
-    .card-topbar {
-      display: flex; align-items: center; justify-content: space-between;
-    }
-
+    .card-topbar { display: flex; align-items: center; justify-content: space-between; }
     .card-topbar-left { display: flex; align-items: center; gap: 10px; }
 
     .small-logo {
@@ -129,79 +123,37 @@
     .sign-out-btn {
       background: rgba(255,255,255,0.1);
       border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 8px;
-      color: rgba(255,255,255,0.55);
-      font-size: 12px;
-      padding: 6px 12px;
-      cursor: pointer;
+      border-radius: 8px; color: rgba(255,255,255,0.55);
+      font-size: 12px; padding: 6px 12px; cursor: pointer;
     }
 
-    /* the actual card */
     .loyalty-card {
-      background: linear-gradient(145deg, #1a3d8f 0%, #0a1f4e 100%);
-      border-radius: 24px;
-      padding: 22px;
+      background: #0d2660;
+      border-radius: 24px; padding: 22px;
       border: 1px solid rgba(255,255,255,0.12);
-      position: relative;
-      overflow: hidden;
     }
 
-    .loyalty-card::before {
-      content: '';
-      position: absolute;
-      top: -40px; right: -40px;
-      width: 160px; height: 160px;
-      border-radius: 50%;
-      background: rgba(240,180,41,0.07);
-    }
-
-    .loyalty-card::after {
-      content: '';
-      position: absolute;
-      bottom: -60px; left: -30px;
-      width: 200px; height: 200px;
-      border-radius: 50%;
-      background: rgba(240,180,41,0.04);
-    }
-
-    .card-member-row {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 20px;
-    }
-
+    .card-member-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
     .card-member-name { font-size: 17px; font-weight: 700; color: #fff; }
-    .card-member-id {
-      font-size: 11px; color: rgba(255,255,255,0.45);
-      margin-top: 3px; letter-spacing: 0.05em;
-    }
+    .card-member-id { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 3px; letter-spacing: 0.05em; }
 
     .member-badge {
       background: rgba(240,180,41,0.15);
       border: 1px solid rgba(240,180,41,0.3);
-      border-radius: 20px;
-      padding: 4px 10px;
-      font-size: 10px;
-      font-weight: 600;
-      color: #F0B429;
-      letter-spacing: 0.05em;
+      border-radius: 20px; padding: 4px 10px;
+      font-size: 10px; font-weight: 600; color: #F0B429; letter-spacing: 0.05em;
     }
 
     .stamp-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-      position: relative;
-      z-index: 1;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 8px; margin-bottom: 16px;
     }
 
     .stamp {
-      aspect-ratio: 1;
-      border-radius: 12px;
+      aspect-ratio: 1; border-radius: 12px;
       border: 1.5px solid rgba(255,255,255,0.15);
       display: flex; align-items: center; justify-content: center;
-      font-size: 24px;
-      background: rgba(255,255,255,0.05);
+      font-size: 24px; background: rgba(255,255,255,0.05);
       transition: all 0.3s ease;
     }
 
@@ -213,78 +165,42 @@
     .stamp.reward-slot.filled { background: #F0B429; border-style: solid; border-color: #F0B429; }
     .stamp.reward-slot.filled .si { opacity: 1; }
 
-    .card-progress {
-      display: flex; align-items: center; gap: 10px;
-      position: relative; z-index: 1;
-    }
-
+    .card-progress { display: flex; align-items: center; gap: 10px; }
     .prog-text { font-size: 11px; color: rgba(255,255,255,0.45); white-space: nowrap; }
-
-    .prog-bar-wrap {
-      flex: 1; height: 4px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 2px;
-    }
-
-    .prog-bar {
-      height: 100%; background: #F0B429; border-radius: 2px;
-      transition: width 0.5s ease;
-    }
+    .prog-bar-wrap { flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; }
+    .prog-bar { height: 100%; background: #F0B429; border-radius: 2px; transition: width 0.5s ease; }
 
     .reward-banner {
       background: #F0B429; color: #0F2E6E;
       border-radius: 14px; padding: 12px 16px;
-      font-size: 13px; font-weight: 700;
-      text-align: center;
-      display: none;
-      position: relative; z-index: 1;
-      margin-top: 12px;
-    }
-
-    /* install prompt */
-    .install-prompt {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: none;
-    }
-
-    .install-prompt p {
-      font-size: 12px; color: rgba(255,255,255,0.6);
-      line-height: 1.5;
-    }
-
-    .install-prompt strong { color: #F0B429; }
-
-    .install-steps {
-      margin-top: 8px;
-      display: flex; flex-direction: column; gap: 4px;
-    }
-
-    .install-step {
-      font-size: 12px; color: rgba(255,255,255,0.55);
-      display: flex; align-items: center; gap: 6px;
-    }
-
-    .install-step span {
-      background: rgba(240,180,41,0.2);
-      color: #F0B429;
-      border-radius: 50%;
-      width: 18px; height: 18px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 10px; font-weight: 700; flex-shrink: 0;
+      font-size: 13px; font-weight: 700; text-align: center;
+      display: none; margin-top: 12px;
     }
 
     .refresh-btn {
       width: 100%; height: 44px;
       background: rgba(255,255,255,0.08);
       border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 12px;
-      color: rgba(255,255,255,0.6);
-      font-size: 13px;
-      cursor: pointer;
+      border-radius: 12px; color: rgba(255,255,255,0.6);
+      font-size: 13px; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    .install-prompt {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px; padding: 14px 16px; display: none;
+    }
+
+    .install-prompt p { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+    .install-prompt strong { color: #F0B429; }
+    .install-steps { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .install-step { font-size: 12px; color: rgba(255,255,255,0.55); display: flex; align-items: flex-start; gap: 8px; }
+    .install-step-num {
+      background: rgba(240,180,41,0.2); color: #F0B429;
+      border-radius: 50%; width: 18px; height: 18px; min-width: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700;
     }
 
     .screen { display: none; }
@@ -293,7 +209,6 @@
 </head>
 <body>
 
-  <!-- LOGIN / REGISTER SCREEN -->
   <div id="screenLogin" class="screen active">
     <div class="login-wrap">
       <div class="login-logo">L</div>
@@ -303,8 +218,11 @@
       </div>
 
       <div class="login-panel">
-        <p>Already a member? Enter your membership number</p>
-        <input type="text" id="memInput" placeholder="e.g. LA-3847" style="text-transform:uppercase;" />
+        <p>Already a member? Enter your number</p>
+        <div class="prefix-row">
+          <span class="prefix-label">LA-</span>
+          <input type="number" id="memInput" placeholder="0000" inputmode="numeric" />
+        </div>
         <button class="btn-gold" onclick="loadCard()">View my card</button>
         <div class="feedback" id="loginFeedback"></div>
       </div>
@@ -312,16 +230,15 @@
       <div class="divider-text">— or —</div>
 
       <div class="login-panel">
-        <p>New here? Register yourself</p>
+        <p>New here? Create your loyalty card</p>
         <input type="text" id="regName" placeholder="Your full name" />
         <input type="tel" id="regPhone" placeholder="Phone number" inputmode="numeric" />
-        <button class="btn-gold" onclick="selfRegister()">Create my loyalty card</button>
+        <button class="btn-gold" onclick="selfRegister()">Create my card</button>
         <div class="feedback" id="regFeedback"></div>
       </div>
     </div>
   </div>
 
-  <!-- CARD SCREEN -->
   <div id="screenCard" class="screen">
     <div class="card-wrap">
       <div class="card-topbar">
@@ -343,32 +260,23 @@
           </div>
           <div class="member-badge">MEMBER</div>
         </div>
-
         <div class="stamp-grid" id="cardGrid"></div>
-
-        <div class="reward-banner" id="cardReward">
-          🎉 Free coffee ready! Show this to your barista.
-        </div>
-
+        <div class="reward-banner" id="cardReward">🎉 Free coffee ready! Show this to your barista.</div>
         <div class="card-progress" style="margin-top:12px;">
           <span class="prog-text" id="cardProgText">0 of 9 stamps</span>
-          <div class="prog-bar-wrap">
-            <div class="prog-bar" id="cardProgBar" style="width:0%"></div>
-          </div>
+          <div class="prog-bar-wrap"><div class="prog-bar" id="cardProgBar" style="width:0%"></div></div>
           <span style="font-size:16px;">☕</span>
         </div>
       </div>
 
-      <button class="refresh-btn" onclick="refreshCard()">
-        ↻ Refresh stamps
-      </button>
+      <button class="refresh-btn" onclick="refreshCard()">↻ Refresh stamps</button>
 
       <div class="install-prompt" id="installPrompt">
         <p><strong>Add to your home screen</strong> so your card is always one tap away.</p>
         <div class="install-steps">
-          <div class="install-step"><span>1</span> Tap the Share button at the bottom of your browser</div>
-          <div class="install-step"><span>2</span> Scroll down and tap <strong style="color:#F0B429;">"Add to Home Screen"</strong></div>
-          <div class="install-step"><span>3</span> Tap <strong style="color:#F0B429;">"Add"</strong> — done!</div>
+          <div class="install-step"><span class="install-step-num">1</span> Tap the Share button at the bottom of Safari</div>
+          <div class="install-step"><span class="install-step-num">2</span> Tap <strong>"Add to Home Screen"</strong></div>
+          <div class="install-step"><span class="install-step-num">3</span> Tap <strong>"Add"</strong> — done!</div>
         </div>
       </div>
     </div>
@@ -398,28 +306,29 @@
   }
 
   function show(id) {
-    ["screenLogin","screenCard"].forEach(s =>
-      document.getElementById(s).classList.remove("active")
-    );
+    ["screenLogin","screenCard"].forEach(s => document.getElementById(s).classList.remove("active"));
     document.getElementById(id).classList.add("active");
   }
 
+  function getMemberNumber() {
+    const val = document.getElementById("memInput").value.trim();
+    return val ? "LA-" + val : "";
+  }
+
   async function loadCard() {
-    const val = document.getElementById("memInput").value.trim().toUpperCase();
+    const val = getMemberNumber();
     const fb = document.getElementById("loginFeedback");
     if (!val) { fb.textContent = "Enter your membership number."; fb.className = "feedback err"; return; }
     fb.textContent = "Loading your card..."; fb.className = "feedback";
     try {
       const rows = await api("customers?membership_number=eq." + encodeURIComponent(val) + "&select=*");
-      if (!rows.length) { fb.textContent = "Membership number not found. Check with staff."; fb.className = "feedback err"; return; }
+      if (!rows.length) { fb.textContent = "Number not found. Check with staff."; fb.className = "feedback err"; return; }
       currentCustomer = rows[0];
       localStorage.setItem("la_membership", val);
       await fetchAndRender();
       show("screenCard");
       showInstallPrompt();
-    } catch(e) {
-      fb.textContent = "Error: " + e.message; fb.className = "feedback err";
-    }
+    } catch(e) { fb.textContent = "Error: " + e.message; fb.className = "feedback err"; }
   }
 
   async function selfRegister() {
@@ -441,9 +350,7 @@
       await fetchAndRender();
       show("screenCard");
       showInstallPrompt();
-    } catch(e) {
-      fb.textContent = "Error: " + e.message; fb.className = "feedback err";
-    }
+    } catch(e) { fb.textContent = "Error: " + e.message; fb.className = "feedback err"; }
   }
 
   async function fetchAndRender() {
@@ -455,7 +362,6 @@
   function renderCard() {
     document.getElementById("cardName").textContent = currentCustomer.name || "Member";
     document.getElementById("cardId").textContent = currentCustomer.membership_number;
-
     const grid = document.getElementById("cardGrid");
     grid.innerHTML = "";
     for (let i = 0; i < TOTAL; i++) {
@@ -468,12 +374,10 @@
     r.className = "stamp reward-slot" + (currentStamps >= TOTAL ? " filled" : "");
     const rs = document.createElement("span"); rs.className = "si"; rs.textContent = "🎁";
     r.appendChild(rs); grid.appendChild(r);
-
     const pct = Math.min((currentStamps / TOTAL) * 100, 100);
     document.getElementById("cardProgBar").style.width = pct + "%";
     document.getElementById("cardProgText").textContent =
       currentStamps >= TOTAL ? "Free coffee ready! 🎉" : currentStamps + " of " + TOTAL + " stamps";
-
     document.getElementById("cardReward").style.display = currentStamps >= TOTAL ? "block" : "none";
   }
 
@@ -486,8 +390,7 @@
 
   function signOut() {
     localStorage.removeItem("la_membership");
-    currentCustomer = null;
-    currentStamps = 0;
+    currentCustomer = null; currentStamps = 0;
     document.getElementById("memInput").value = "";
     document.getElementById("loginFeedback").textContent = "";
     show("screenLogin");
@@ -495,12 +398,9 @@
 
   function showInstallPrompt() {
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-    if (!isStandalone) {
-      document.getElementById("installPrompt").style.display = "block";
-    }
+    if (!isStandalone) document.getElementById("installPrompt").style.display = "block";
   }
 
-  // Auto-login if membership saved
   window.addEventListener("load", async () => {
     const saved = localStorage.getItem("la_membership");
     if (saved) {
