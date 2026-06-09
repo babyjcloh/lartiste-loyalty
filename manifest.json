@@ -1,0 +1,24 @@
+{
+  "name": "L'Artiste Loyalty",
+  "short_name": "L'Artiste",
+  "description": "Your L'Artiste coffee loyalty card",
+  "start_url": "/card.html",
+  "display": "standalone",
+  "background_color": "#0F2E6E",
+  "theme_color": "#0F2E6E",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
