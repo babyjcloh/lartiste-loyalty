@@ -6,164 +6,43 @@
   <title>L'Artiste — Staff Terminal</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #f4f4f0;
-      min-height: 100vh;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 24px 16px;
-    }
-
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f4f0; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px; }
     .container { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 16px; }
-
     .top-bar { display: flex; align-items: center; gap: 10px; padding-bottom: 4px; }
-
-    .logo-circle {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: #F0B429;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 16px; color: #0F2E6E; font-family: serif;
-      flex-shrink: 0;
-    }
-
+    .logo-circle { width: 38px; height: 38px; border-radius: 50%; background: #F0B429; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: #0F2E6E; font-family: serif; flex-shrink: 0; }
     .top-bar-title { font-size: 15px; font-weight: 600; color: #0F2E6E; }
     .top-bar-sub { font-size: 11px; color: #888; margin-top: 1px; }
-
-    .section-label {
-      font-size: 10px; font-weight: 600; color: #999;
-      letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 6px;
-    }
-
-    .panel {
-      background: #fff; border-radius: 16px;
-      padding: 16px; border: 1px solid #e8e8e4;
-    }
-
-    .panel-title {
-      font-size: 13px; font-weight: 500; color: #555;
-      display: flex; align-items: center; gap: 6px; margin-bottom: 12px;
-    }
-
-    input[type="text"], input[type="password"], input[type="tel"], input[type="number"] {
-      height: 46px;
-      border-radius: 10px;
-      border: 1px solid #ddd;
-      font-size: 15px; padding: 0 13px;
-      color: #111; background: #fafafa;
-      outline: none;
-      transition: border 0.2s;
-    }
-
+    .tab-row { display: flex; background: #fff; border-radius: 12px; border: 1px solid #e8e8e4; padding: 4px; gap: 4px; }
+    .tab { flex: 1; height: 36px; border: none; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; background: transparent; color: #888; transition: all 0.2s; }
+    .tab.active { background: #0F2E6E; color: #fff; }
+    .section-label { font-size: 10px; font-weight: 600; color: #999; letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 6px; }
+    .panel { background: #fff; border-radius: 16px; padding: 16px; border: 1px solid #e8e8e4; }
+    .panel-title { font-size: 13px; font-weight: 500; color: #555; display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+    input[type="text"], input[type="password"], input[type="tel"], input[type="number"] { height: 46px; border-radius: 10px; border: 1px solid #ddd; font-size: 15px; padding: 0 13px; color: #111; background: #fafafa; outline: none; transition: border 0.2s; }
     input:focus { border-color: #0F2E6E; }
     input::placeholder { color: #bbb; }
-
-    /* prefix input row */
-    .prefix-row {
-      display: flex;
-      align-items: center;
-      margin-bottom: 10px;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #fafafa;
-      transition: border 0.2s;
-    }
-
+    .prefix-row { display: flex; align-items: center; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; background: #fafafa; transition: border 0.2s; }
     .prefix-row:focus-within { border-color: #0F2E6E; }
-
-    .prefix-label {
-      padding: 0 10px 0 13px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #0F2E6E;
-      background: #eef1f8;
-      height: 46px;
-      display: flex;
-      align-items: center;
-      border-right: 1px solid #ddd;
-      white-space: nowrap;
-      user-select: none;
-    }
-
-    .prefix-row input {
-      border: none;
-      border-radius: 0;
-      background: transparent;
-      flex: 1;
-      height: 46px;
-      margin: 0;
-      padding: 0 13px;
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      color: #111;
-    }
-
+    .prefix-label { padding: 0 10px 0 13px; font-size: 15px; font-weight: 600; color: #0F2E6E; background: #eef1f8; height: 46px; display: flex; align-items: center; border-right: 1px solid #ddd; white-space: nowrap; user-select: none; }
+    .prefix-row input { border: none; border-radius: 0; background: transparent; flex: 1; height: 46px; margin: 0; padding: 0 13px; font-size: 18px; font-weight: 600; letter-spacing: 2px; color: #111; }
     .prefix-row input:focus { border: none; outline: none; }
-
-    .full-input {
-      width: 100%;
-      margin-bottom: 10px;
-    }
-
-    .btn {
-      width: 100%; height: 46px;
-      background: #0F2E6E; color: #fff;
-      border: none; border-radius: 10px;
-      font-size: 14px; font-weight: 500;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      transition: opacity 0.2s, transform 0.1s;
-    }
-
+    .full-input { width: 100%; margin-bottom: 10px; }
+    .btn { width: 100%; height: 46px; background: #0F2E6E; color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.2s, transform 0.1s; }
     .btn:active { opacity: 0.85; transform: scale(0.98); }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn.gold { background: #F0B429; color: #0F2E6E; }
-    .btn.secondary {
-      background: transparent; color: #666;
-      border: 1px solid #ddd; margin-top: 8px; font-size: 13px;
-    }
-
-    .feedback {
-      font-size: 12px; text-align: center;
-      min-height: 18px; margin-top: 8px; color: #aaa;
-    }
+    .btn.secondary { background: transparent; color: #666; border: 1px solid #ddd; margin-top: 8px; font-size: 13px; }
+    .btn.danger { background: #D85A30; color: #fff; }
+    .feedback { font-size: 12px; text-align: center; min-height: 18px; margin-top: 8px; color: #aaa; }
     .feedback.ok { color: #1D9E75; }
     .feedback.err { color: #D85A30; }
-
-    .stamp-card {
-      background: #0F2E6E; border-radius: 16px;
-      padding: 16px; color: #fff;
-    }
-
+    .stamp-card { background: #0F2E6E; border-radius: 16px; padding: 16px; color: #fff; }
     .sc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-
-    .sc-logo {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: #F0B429;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 15px; color: #0F2E6E; font-family: serif;
-      flex-shrink: 0;
-    }
-
+    .sc-logo { width: 36px; height: 36px; border-radius: 50%; background: #F0B429; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; color: #0F2E6E; font-family: serif; flex-shrink: 0; }
     .sc-name { font-size: 14px; font-weight: 600; }
     .sc-id { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
-
-    .stamp-grid {
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      gap: 8px; margin-bottom: 14px;
-    }
-
-    .stamp {
-      aspect-ratio: 1; border-radius: 10px;
-      border: 1.5px solid rgba(255,255,255,0.18);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px; background: rgba(255,255,255,0.06);
-    }
-
+    .stamp-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stamp { aspect-ratio: 1; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-size: 22px; background: rgba(255,255,255,0.06); }
     .stamp .si { opacity: 0.2; font-size: 22px; }
     .stamp.filled { background: rgba(240,180,41,0.18); border-color: #F0B429; }
     .stamp.filled .si { opacity: 1; }
@@ -171,30 +50,30 @@
     .stamp.reward-slot .si { opacity: 0.4; font-size: 24px; }
     .stamp.reward-slot.filled { background: #F0B429; border-style: solid; }
     .stamp.reward-slot.filled .si { opacity: 1; }
-
     .sc-progress { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
     .sc-prog-text { font-size: 11px; color: rgba(255,255,255,0.5); white-space: nowrap; }
     .prog-bar-wrap { flex: 1; height: 4px; background: rgba(255,255,255,0.12); border-radius: 2px; }
     .prog-bar { height: 100%; background: #F0B429; border-radius: 2px; transition: width 0.4s ease; }
-
-    .reward-banner {
-      background: #F0B429; color: #0F2E6E;
-      border-radius: 10px; padding: 10px;
-      font-size: 12px; font-weight: 600;
-      text-align: center; margin-bottom: 12px; display: none;
-    }
-
+    .reward-banner { background: #F0B429; color: #0F2E6E; border-radius: 10px; padding: 10px; font-size: 12px; font-weight: 600; text-align: center; margin-bottom: 12px; display: none; }
     .divider { height: 1px; background: rgba(255,255,255,0.1); margin: 12px 0; }
-
-    .back-btn {
-      background: none; border: none; color: #666;
-      font-size: 13px; cursor: pointer;
-      display: flex; align-items: center; gap: 4px;
-      padding: 0; margin-bottom: 10px;
-    }
-
+    .back-btn { background: none; border: none; color: #666; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 0; margin-bottom: 10px; }
     .screen { display: none; }
     .screen.active { display: block; }
+    /* dashboard */
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-card { background: #fff; border: 1px solid #e8e8e4; border-radius: 12px; padding: 14px; }
+    .stat-val { font-size: 24px; font-weight: 700; color: #0F2E6E; }
+    .stat-label { font-size: 11px; color: #999; margin-top: 3px; }
+    .member-list { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
+    .member-row { background: #fff; border: 1px solid #e8e8e4; border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: border 0.2s; }
+    .member-row:hover { border-color: #0F2E6E; }
+    .member-row-name { font-size: 13px; font-weight: 500; color: #111; }
+    .member-row-id { font-size: 11px; color: #999; margin-top: 2px; }
+    .member-row-stamps { background: #eef1f8; color: #0F2E6E; border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .member-row-stamps.full { background: #F0B429; color: #0F2E6E; }
+    textarea { width: 100%; border-radius: 10px; border: 1px solid #ddd; font-size: 14px; padding: 12px; color: #111; background: #fafafa; outline: none; resize: none; font-family: inherit; margin-bottom: 10px; }
+    textarea:focus { border-color: #0F2E6E; }
+    .inactive-badge { background: #fce8e8; color: #D85A30; border-radius: 20px; padding: 3px 8px; font-size: 10px; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -219,36 +98,94 @@
     </div>
   </div>
 
-  <!-- LOOKUP -->
-  <div id="screenLookup" class="screen">
-    <p class="section-label">Membership lookup</p>
-    <div class="panel">
-      <div class="panel-title">🔍 Find customer</div>
-      <div class="prefix-row">
-        <span class="prefix-label">LA-</span>
-        <input type="number" id="memberInput" placeholder="0000" inputmode="numeric" />
-      </div>
-      <button class="btn" onclick="lookupMember()">Look up</button>
-      <div class="feedback" id="lookupFeedback"></div>
+  <!-- MAIN -->
+  <div id="screenMain" class="screen">
+    <div class="tab-row" style="margin-bottom:4px;">
+      <button class="tab active" id="tabStamps" onclick="switchTab('stamps')">☕ Stamps</button>
+      <button class="tab" id="tabDash" onclick="switchTab('dashboard')">📊 Dashboard</button>
+      <button class="tab" id="tabNotif" onclick="switchTab('notifications')">🔔 Notify</button>
     </div>
 
-    <div style="margin-top: 16px;">
-      <p class="section-label">Register new customer</p>
+    <!-- STAMPS TAB -->
+    <div id="tabContentStamps">
+      <p class="section-label" style="margin-top:8px;">Membership lookup</p>
       <div class="panel">
-        <div class="panel-title">✨ New member</div>
-        <input type="text" id="newName" class="full-input" placeholder="Full name" />
-        <input type="tel" id="newPhone" class="full-input" placeholder="Phone number" inputmode="numeric" />
-        <button class="btn gold" onclick="registerMember()">Register & create card</button>
-        <div class="feedback" id="registerFeedback"></div>
+        <div class="panel-title">🔍 Find customer</div>
+        <div class="prefix-row">
+          <span class="prefix-label">LA-</span>
+          <input type="number" id="memberInput" placeholder="0000" inputmode="numeric" />
+        </div>
+        <button class="btn" onclick="lookupMember()">Look up</button>
+        <div class="feedback" id="lookupFeedback"></div>
       </div>
+      <div style="margin-top:16px;">
+        <p class="section-label">Register new customer</p>
+        <div class="panel">
+          <div class="panel-title">✨ New member</div>
+          <input type="text" id="newName" class="full-input" placeholder="Full name" />
+          <input type="tel" id="newPhone" class="full-input" placeholder="Phone number" inputmode="numeric" />
+          <button class="btn gold" onclick="registerMember()">Register & create card</button>
+          <div class="feedback" id="registerFeedback"></div>
+        </div>
+      </div>
+      <button class="btn secondary" onclick="doLogout()" style="margin-top:8px;">Sign out</button>
     </div>
 
-    <div style="margin-top: 8px;">
-      <button class="btn secondary" onclick="doLogout()">Sign out</button>
+    <!-- DASHBOARD TAB -->
+    <div id="tabContentDashboard" style="display:none;">
+      <p class="section-label" style="margin-top:8px;">Overview</p>
+      <div class="stat-grid" id="statGrid">
+        <div class="stat-card"><div class="stat-val" id="statMembers">—</div><div class="stat-label">Total members</div></div>
+        <div class="stat-card"><div class="stat-val" id="statStamps">—</div><div class="stat-label">Stamps this month</div></div>
+        <div class="stat-card"><div class="stat-val" id="statReady">—</div><div class="stat-label">Free coffees ready</div></div>
+        <div class="stat-card"><div class="stat-val" id="statInactive">—</div><div class="stat-label">Inactive 30+ days</div></div>
+      </div>
+      <p class="section-label">All members</p>
+      <div class="member-list" id="memberList"></div>
+    </div>
+
+    <!-- NOTIFICATIONS TAB -->
+    <div id="tabContentNotifications" style="display:none;">
+      <p class="section-label" style="margin-top:8px;">Manual broadcast</p>
+      <div class="panel">
+        <div class="panel-title">📣 Send to all members</div>
+        <textarea id="broadcastMsg" rows="3" placeholder="e.g. Happy Friday! Drop in today for your coffee ☕"></textarea>
+        <button class="btn gold" onclick="sendBroadcast()">Send to all members</button>
+        <div class="feedback" id="broadcastFeedback"></div>
+      </div>
+      <div style="margin-top:16px;">
+        <p class="section-label">Automatic triggers</p>
+        <div class="panel">
+          <div class="panel-title">⚡ Currently active</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:#f8f8f5;border-radius:8px;">
+              <div>
+                <div style="font-size:13px;font-weight:500;color:#111;">At 7 stamps</div>
+                <div style="font-size:11px;color:#999;margin-top:2px;">"You're 2 stamps away from a free coffee!"</div>
+              </div>
+              <span style="font-size:18px;">✅</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:#f8f8f5;border-radius:8px;">
+              <div>
+                <div style="font-size:13px;font-weight:500;color:#111;">At 8 stamps</div>
+                <div style="font-size:11px;color:#999;margin-top:2px;">"One more stamp and your free coffee is yours!"</div>
+              </div>
+              <span style="font-size:18px;">✅</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:#f8f8f5;border-radius:8px;">
+              <div>
+                <div style="font-size:13px;font-weight:500;color:#111;">At 9 stamps</div>
+                <div style="font-size:11px;color:#999;margin-top:2px;">"Your free coffee is ready! 🎁"</div>
+              </div>
+              <span style="font-size:18px;">✅</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- CARD -->
+  <!-- CARD SCREEN -->
   <div id="screenCard" class="screen">
     <button class="back-btn" onclick="goBack()">← Back</button>
     <p class="section-label">Customer stamp card</p>
@@ -268,7 +205,7 @@
       </div>
       <div class="divider"></div>
       <button class="btn" id="addStampBtn" onclick="addStamp()">☕ Add stamp</button>
-      <button class="btn" id="redeemBtn" onclick="redeemReward()" style="display:none; background:#F0B429; color:#0F2E6E; margin-top:8px;">🎁 Redeem free coffee</button>
+      <button class="btn" id="redeemBtn" onclick="redeemReward()" style="display:none;background:#F0B429;color:#0F2E6E;margin-top:8px;">🎁 Redeem free coffee</button>
     </div>
     <div class="feedback" id="cardFeedback"></div>
   </div>
@@ -285,12 +222,7 @@
   async function api(path, method, body) {
     const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, {
       method: method || "GET",
-      headers: {
-        "apikey": SUPABASE_KEY,
-        "Authorization": "Bearer " + SUPABASE_KEY,
-        "Content-Type": "application/json",
-        "Prefer": method === "POST" ? "return=representation" : ""
-      },
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": method === "POST" ? "return=representation" : "" },
       body: body ? JSON.stringify(body) : undefined
     });
     if (!res.ok) { const e = await res.text(); throw new Error(e); }
@@ -299,49 +231,43 @@
   }
 
   function show(id) {
-    ["screenLogin","screenLookup","screenCard"].forEach(s =>
-      document.getElementById(s).classList.remove("active")
-    );
+    ["screenLogin","screenMain","screenCard"].forEach(s => document.getElementById(s).classList.remove("active"));
     document.getElementById(id).classList.add("active");
   }
 
-  function getMemberNumber() {
-    const val = document.getElementById("memberInput").value.trim();
-    return val ? "LA-" + val : "";
+  function switchTab(tab) {
+    ["stamps","dashboard","notifications"].forEach(t => {
+      document.getElementById("tabContent" + t.charAt(0).toUpperCase() + t.slice(1)).style.display = "none";
+      document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.remove("active");
+    });
+    document.getElementById("tabContent" + tab.charAt(0).toUpperCase() + tab.slice(1)).style.display = "block";
+    document.getElementById("tab" + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add("active");
+    if (tab === "dashboard") loadDashboard();
   }
 
   function doLogin() {
     const pin = document.getElementById("loginPin").value;
     const fb = document.getElementById("loginFeedback");
-    if (pin === STAFF_PIN) {
-      document.getElementById("loginPin").value = "";
-      show("screenLookup");
-    } else {
-      fb.textContent = "Wrong PIN. Try again.";
-      fb.className = "feedback err";
-      document.getElementById("loginPin").value = "";
-    }
+    if (pin === STAFF_PIN) { document.getElementById("loginPin").value = ""; show("screenMain"); }
+    else { fb.textContent = "Wrong PIN."; fb.className = "feedback err"; document.getElementById("loginPin").value = ""; }
   }
 
-  function doLogout() {
-    currentCustomer = null; currentStamps = 0;
-    show("screenLogin");
-  }
+  function doLogout() { currentCustomer = null; currentStamps = 0; show("screenLogin"); }
 
   function goBack() {
     currentCustomer = null; currentStamps = 0;
     document.getElementById("memberInput").value = "";
     document.getElementById("lookupFeedback").textContent = "";
-    show("screenLookup");
+    show("screenMain");
   }
 
   async function lookupMember() {
-    const val = getMemberNumber();
+    const val = document.getElementById("memberInput").value.trim();
     const fb = document.getElementById("lookupFeedback");
     if (!val) { fb.textContent = "Enter a membership number."; fb.className = "feedback err"; return; }
     fb.textContent = "Looking up..."; fb.className = "feedback";
     try {
-      const rows = await api("customers?membership_number=eq." + encodeURIComponent(val) + "&select=*");
+      const rows = await api("customers?membership_number=eq.LA-" + val + "&select=*");
       if (!rows.length) { fb.textContent = "Member not found."; fb.className = "feedback err"; return; }
       await openCard(rows[0]);
     } catch(e) { fb.textContent = "Error: " + e.message; fb.className = "feedback err"; }
@@ -361,19 +287,16 @@
     const grid = document.getElementById("scGrid");
     grid.innerHTML = "";
     for (let i = 0; i < TOTAL; i++) {
-      const d = document.createElement("div");
-      d.className = "stamp" + (i < currentStamps ? " filled" : "");
+      const d = document.createElement("div"); d.className = "stamp" + (i < currentStamps ? " filled" : "");
       const s = document.createElement("span"); s.className = "si"; s.textContent = "☕";
       d.appendChild(s); grid.appendChild(d);
     }
-    const r = document.createElement("div");
-    r.className = "stamp reward-slot" + (currentStamps >= TOTAL ? " filled" : "");
+    const r = document.createElement("div"); r.className = "stamp reward-slot" + (currentStamps >= TOTAL ? " filled" : "");
     const rs = document.createElement("span"); rs.className = "si"; rs.textContent = "🎁";
     r.appendChild(rs); grid.appendChild(r);
     const pct = Math.min((currentStamps / TOTAL) * 100, 100);
     document.getElementById("scProgBar").style.width = pct + "%";
-    document.getElementById("scProgText").textContent =
-      currentStamps >= TOTAL ? "Card complete!" : currentStamps + " of " + TOTAL;
+    document.getElementById("scProgText").textContent = currentStamps >= TOTAL ? "Card complete!" : currentStamps + " of " + TOTAL;
     const full = currentStamps >= TOTAL;
     document.getElementById("scReward").style.display = full ? "block" : "none";
     document.getElementById("redeemBtn").style.display = full ? "flex" : "none";
@@ -389,6 +312,12 @@
       renderCard();
       fb.textContent = currentStamps >= TOTAL ? "Card complete! Free coffee earned 🎉" : "Stamp added — " + (TOTAL - currentStamps) + " more to go!";
       fb.className = "feedback ok";
+      // Fire auto trigger notification
+      fetch("/api/check-triggers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ customer_id: currentCustomer.id, stamp_count: currentStamps })
+      });
     } catch(e) { fb.textContent = "Error: " + e.message; fb.className = "feedback err"; }
   }
 
@@ -398,10 +327,8 @@
     try {
       const stamps = await api("stamps?customer_id=eq." + currentCustomer.id + "&select=id&order=added_at.asc&limit=" + TOTAL);
       for (const s of stamps) await api("stamps?id=eq." + s.id, "DELETE");
-      currentStamps = 0;
-      renderCard();
-      fb.textContent = "Redeemed! Card reset for a new cycle ☕";
-      fb.className = "feedback ok";
+      currentStamps = 0; renderCard();
+      fb.textContent = "Redeemed! Card reset for a new cycle ☕"; fb.className = "feedback ok";
     } catch(e) { fb.textContent = "Error: " + e.message; fb.className = "feedback err"; }
   }
 
@@ -419,11 +346,76 @@
         exists = check.length > 0;
       }
       const rows = await api("customers", "POST", { membership_number: memNum, name, phone });
-      fb.textContent = "Registered! Membership: " + memNum;
-      fb.className = "feedback ok";
-      document.getElementById("newName").value = "";
-      document.getElementById("newPhone").value = "";
+      fb.textContent = "Registered! Membership: " + memNum; fb.className = "feedback ok";
+      document.getElementById("newName").value = ""; document.getElementById("newPhone").value = "";
       await openCard(rows[0]);
+    } catch(e) { fb.textContent = "Error: " + e.message; fb.className = "feedback err"; }
+  }
+
+  async function loadDashboard() {
+    try {
+      const customers = await api("customers?select=id,name,membership_number,created_at");
+      const allStamps = await api("stamps?select=customer_id,added_at");
+      const now = new Date();
+      const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+      const thirtyDaysAgo = new Date(now - 30 * 24 * 60 * 60 * 1000);
+
+      const stampsThisMonth = allStamps.filter(s => new Date(s.added_at) >= monthStart).length;
+
+      const stampsByCustomer = {};
+      allStamps.forEach(s => { stampsByCustomer[s.customer_id] = (stampsByCustomer[s.customer_id] || 0) + 1; });
+
+      const lastVisit = {};
+      allStamps.forEach(s => {
+        const d = new Date(s.added_at);
+        if (!lastVisit[s.customer_id] || d > lastVisit[s.customer_id]) lastVisit[s.customer_id] = d;
+      });
+
+      const ready = customers.filter(c => (stampsByCustomer[c.id] || 0) >= TOTAL).length;
+      const inactive = customers.filter(c => !lastVisit[c.id] || lastVisit[c.id] < thirtyDaysAgo).length;
+
+      document.getElementById("statMembers").textContent = customers.length;
+      document.getElementById("statStamps").textContent = stampsThisMonth;
+      document.getElementById("statReady").textContent = ready;
+      document.getElementById("statInactive").textContent = inactive;
+
+      const list = document.getElementById("memberList");
+      list.innerHTML = "";
+      const sorted = [...customers].sort((a, b) => (stampsByCustomer[b.id] || 0) - (stampsByCustomer[a.id] || 0));
+      sorted.forEach(c => {
+        const count = stampsByCustomer[c.id] || 0;
+        const isInactive = !lastVisit[c.id] || lastVisit[c.id] < thirtyDaysAgo;
+        const row = document.createElement("div");
+        row.className = "member-row";
+        row.onclick = () => openCard(c);
+        row.innerHTML = `
+          <div>
+            <div class="member-row-name">${c.name || "—"} ${isInactive ? '<span class="inactive-badge">Inactive</span>' : ''}</div>
+            <div class="member-row-id">${c.membership_number}</div>
+          </div>
+          <span class="member-row-stamps ${count >= TOTAL ? 'full' : ''}">${count} stamp${count !== 1 ? 's' : ''}</span>`;
+        list.appendChild(row);
+      });
+    } catch(e) { console.error(e); }
+  }
+
+  async function sendBroadcast() {
+    const msg = document.getElementById("broadcastMsg").value.trim();
+    const fb = document.getElementById("broadcastFeedback");
+    if (!msg) { fb.textContent = "Enter a message first."; fb.className = "feedback err"; return; }
+    fb.textContent = "Sending..."; fb.className = "feedback";
+    try {
+      const subs = await api("push_subscriptions?select=subscription");
+      if (!subs.length) { fb.textContent = "No subscribers yet — customers need to enable notifications first."; fb.className = "feedback err"; return; }
+      const res = await fetch("/api/send-notification", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ subscriptions: subs.map(s => s.subscription), message: msg })
+      });
+      const data = await res.json();
+      fb.textContent = `Sent to ${data.sent} member${data.sent !== 1 ? 's' : ''}! 🎉`;
+      fb.className = "feedback ok";
+      document.getElementById("broadcastMsg").value = "";
     } catch(e) { fb.textContent = "Error: " + e.message; fb.className = "feedback err"; }
   }
 
