@@ -29,10 +29,8 @@
     .full-input { width: 100%; margin-bottom: 10px; }
     .btn { width: 100%; height: 46px; background: #0F2E6E; color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.2s, transform 0.1s; }
     .btn:active { opacity: 0.85; transform: scale(0.98); }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn.gold { background: #F0B429; color: #0F2E6E; }
     .btn.secondary { background: transparent; color: #666; border: 1px solid #ddd; margin-top: 8px; font-size: 13px; }
-    .btn.danger { background: #D85A30; color: #fff; }
     .feedback { font-size: 12px; text-align: center; min-height: 18px; margin-top: 8px; color: #aaa; }
     .feedback.ok { color: #1D9E75; }
     .feedback.err { color: #D85A30; }
@@ -42,7 +40,7 @@
     .sc-name { font-size: 14px; font-weight: 600; }
     .sc-id { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
     .stamp-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
-    .stamp { aspect-ratio: 1; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-size: 22px; background: rgba(255,255,255,0.06); }
+    .stamp { aspect-ratio: 1; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); }
     .stamp .si { opacity: 0.2; font-size: 22px; }
     .stamp.filled { background: rgba(240,180,41,0.18); border-color: #F0B429; }
     .stamp.filled .si { opacity: 1; }
@@ -57,9 +55,6 @@
     .reward-banner { background: #F0B429; color: #0F2E6E; border-radius: 10px; padding: 10px; font-size: 12px; font-weight: 600; text-align: center; margin-bottom: 12px; display: none; }
     .divider { height: 1px; background: rgba(255,255,255,0.1); margin: 12px 0; }
     .back-btn { background: none; border: none; color: #666; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 0; margin-bottom: 10px; }
-    .screen { display: none; }
-    .screen.active { display: block; }
-    /* dashboard */
     .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
     .stat-card { background: #fff; border: 1px solid #e8e8e4; border-radius: 12px; padding: 14px; }
     .stat-val { font-size: 24px; font-weight: 700; color: #0F2E6E; }
@@ -73,7 +68,13 @@
     .member-row-stamps.full { background: #F0B429; color: #0F2E6E; }
     textarea { width: 100%; border-radius: 10px; border: 1px solid #ddd; font-size: 14px; padding: 12px; color: #111; background: #fafafa; outline: none; resize: none; font-family: inherit; margin-bottom: 10px; }
     textarea:focus { border-color: #0F2E6E; }
-    .inactive-badge { background: #fce8e8; color: #D85A30; border-radius: 20px; padding: 3px 8px; font-size: 10px; font-weight: 600; }
+    .inactive-badge { background: #fce8e8; color: #D85A30; border-radius: 20px; padding: 3px 8px; font-size: 10px; font-weight: 600; margin-left: 6px; }
+
+    /* Page visibility */
+    .page { display: none; }
+    .page.active { display: block; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
   </style>
 </head>
 <body>
@@ -83,12 +84,12 @@
     <div class="logo-circle">L</div>
     <div>
       <div class="top-bar-title">L'Artiste Loyalty</div>
-      <div class="top-bar-sub">Staff terminal</div>
+      <div class="top-bar-sub" id="topBarSub">Staff terminal</div>
     </div>
   </div>
 
-  <!-- LOGIN -->
-  <div id="screenLogin" class="screen active">
+  <!-- PAGE: LOGIN -->
+  <div id="pageLogin" class="page active">
     <p class="section-label">Staff login</p>
     <div class="panel">
       <div class="panel-title">🔒 Enter staff PIN</div>
@@ -98,17 +99,17 @@
     </div>
   </div>
 
-  <!-- MAIN -->
-  <div id="screenMain" class="screen">
-    <div class="tab-row" style="margin-bottom:4px;">
-      <button class="tab active" id="tabStamps" onclick="switchTab('stamps')">☕ Stamps</button>
-      <button class="tab" id="tabDash" onclick="switchTab('dashboard')">📊 Dashboard</button>
-      <button class="tab" id="tabNotif" onclick="switchTab('notifications')">🔔 Notify</button>
+  <!-- PAGE: MAIN (tabs) -->
+  <div id="pageMain" class="page">
+    <div class="tab-row">
+      <button class="tab active" id="tabBtnStamps" onclick="switchTab('Stamps')">☕ Stamps</button>
+      <button class="tab" id="tabBtnDashboard" onclick="switchTab('Dashboard')">📊 Dashboard</button>
+      <button class="tab" id="tabBtnNotifications" onclick="switchTab('Notifications')">🔔 Notify</button>
     </div>
 
-    <!-- STAMPS TAB -->
-    <div id="tabContentStamps">
-      <p class="section-label" style="margin-top:8px;">Membership lookup</p>
+    <!-- TAB: STAMPS -->
+    <div id="tabStamps" class="tab-content active" style="margin-top:12px;">
+      <p class="section-label">Membership lookup</p>
       <div class="panel">
         <div class="panel-title">🔍 Find customer</div>
         <div class="prefix-row">
@@ -131,25 +132,25 @@
       <button class="btn secondary" onclick="doLogout()" style="margin-top:8px;">Sign out</button>
     </div>
 
-    <!-- DASHBOARD TAB -->
-    <div id="tabContentDashboard" style="display:none;">
-      <p class="section-label" style="margin-top:8px;">Overview</p>
-      <div class="stat-grid" id="statGrid">
+    <!-- TAB: DASHBOARD -->
+    <div id="tabDashboard" class="tab-content" style="margin-top:12px;">
+      <p class="section-label">Overview</p>
+      <div class="stat-grid">
         <div class="stat-card"><div class="stat-val" id="statMembers">—</div><div class="stat-label">Total members</div></div>
         <div class="stat-card"><div class="stat-val" id="statStamps">—</div><div class="stat-label">Stamps this month</div></div>
         <div class="stat-card"><div class="stat-val" id="statReady">—</div><div class="stat-label">Free coffees ready</div></div>
         <div class="stat-card"><div class="stat-val" id="statInactive">—</div><div class="stat-label">Inactive 30+ days</div></div>
       </div>
       <p class="section-label">All members</p>
-      <div class="member-list" id="memberList"></div>
+      <div class="member-list" id="memberList"><div style="color:#aaa;font-size:13px;text-align:center;padding:16px;">Loading...</div></div>
     </div>
 
-    <!-- NOTIFICATIONS TAB -->
-    <div id="tabContentNotifications" style="display:none;">
-      <p class="section-label" style="margin-top:8px;">Manual broadcast</p>
+    <!-- TAB: NOTIFICATIONS -->
+    <div id="tabNotifications" class="tab-content" style="margin-top:12px;">
+      <p class="section-label">Manual broadcast</p>
       <div class="panel">
         <div class="panel-title">📣 Send to all members</div>
-        <textarea id="broadcastMsg" rows="3" placeholder="e.g. Happy Friday! Drop in today for your coffee ☕"></textarea>
+        <textarea id="broadcastMsg" rows="3" placeholder="e.g. Happy Friday! Drop in for your coffee ☕"></textarea>
         <button class="btn gold" onclick="sendBroadcast()">Send to all members</button>
         <div class="feedback" id="broadcastFeedback"></div>
       </div>
@@ -159,25 +160,16 @@
           <div class="panel-title">⚡ Currently active</div>
           <div style="display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:#f8f8f5;border-radius:8px;">
-              <div>
-                <div style="font-size:13px;font-weight:500;color:#111;">At 7 stamps</div>
-                <div style="font-size:11px;color:#999;margin-top:2px;">"You're 2 stamps away from a free coffee!"</div>
-              </div>
-              <span style="font-size:18px;">✅</span>
+              <div><div style="font-size:13px;font-weight:500;color:#111;">At 7 stamps</div><div style="font-size:11px;color:#999;margin-top:2px;">"You're 2 stamps away from a free coffee!"</div></div>
+              <span>✅</span>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:#f8f8f5;border-radius:8px;">
-              <div>
-                <div style="font-size:13px;font-weight:500;color:#111;">At 8 stamps</div>
-                <div style="font-size:11px;color:#999;margin-top:2px;">"One more stamp and your free coffee is yours!"</div>
-              </div>
-              <span style="font-size:18px;">✅</span>
+              <div><div style="font-size:13px;font-weight:500;color:#111;">At 8 stamps</div><div style="font-size:11px;color:#999;margin-top:2px;">"One more stamp and your free coffee is yours!"</div></div>
+              <span>✅</span>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:#f8f8f5;border-radius:8px;">
-              <div>
-                <div style="font-size:13px;font-weight:500;color:#111;">At 9 stamps</div>
-                <div style="font-size:11px;color:#999;margin-top:2px;">"Your free coffee is ready! 🎁"</div>
-              </div>
-              <span style="font-size:18px;">✅</span>
+              <div><div style="font-size:13px;font-weight:500;color:#111;">At 9 stamps</div><div style="font-size:11px;color:#999;margin-top:2px;">"Your free coffee is ready! 🎁"</div></div>
+              <span>✅</span>
             </div>
           </div>
         </div>
@@ -185,9 +177,9 @@
     </div>
   </div>
 
-  <!-- CARD SCREEN -->
-  <div id="screenCard" class="screen">
-    <button class="back-btn" onclick="goBack()">← Back</button>
+  <!-- PAGE: CARD -->
+  <div id="pageCard" class="page">
+    <button class="back-btn" onclick="goBack()">← Back to stamps</button>
     <p class="section-label">Customer stamp card</p>
     <div class="stamp-card">
       <div class="sc-header">
@@ -218,6 +210,7 @@
   const TOTAL = 9;
   let currentCustomer = null;
   let currentStamps = 0;
+  let activeTab = "Stamps";
 
   async function api(path, method, body) {
     const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, {
@@ -230,35 +223,45 @@
     return txt ? JSON.parse(txt) : [];
   }
 
-  function show(id) {
-    ["screenLogin","screenMain","screenCard"].forEach(s => document.getElementById(s).classList.remove("active"));
+  function showPage(id) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
     document.getElementById(id).classList.add("active");
   }
 
   function switchTab(tab) {
-    ["stamps","dashboard","notifications"].forEach(t => {
-      document.getElementById("tabContent" + t.charAt(0).toUpperCase() + t.slice(1)).style.display = "none";
-      document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.remove("active");
-    });
-    document.getElementById("tabContent" + tab.charAt(0).toUpperCase() + tab.slice(1)).style.display = "block";
-    document.getElementById("tab" + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add("active");
-    if (tab === "dashboard") loadDashboard();
+    activeTab = tab;
+    document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.getElementById("tab" + tab).classList.add("active");
+    document.getElementById("tabBtn" + tab).classList.add("active");
+    if (tab === "Dashboard") loadDashboard();
   }
 
   function doLogin() {
     const pin = document.getElementById("loginPin").value;
     const fb = document.getElementById("loginFeedback");
-    if (pin === STAFF_PIN) { document.getElementById("loginPin").value = ""; show("screenMain"); }
-    else { fb.textContent = "Wrong PIN."; fb.className = "feedback err"; document.getElementById("loginPin").value = ""; }
+    if (pin === STAFF_PIN) {
+      document.getElementById("loginPin").value = "";
+      showPage("pageMain");
+    } else {
+      fb.textContent = "Wrong PIN. Try again.";
+      fb.className = "feedback err";
+      document.getElementById("loginPin").value = "";
+    }
   }
 
-  function doLogout() { currentCustomer = null; currentStamps = 0; show("screenLogin"); }
+  function doLogout() {
+    currentCustomer = null; currentStamps = 0;
+    showPage("pageLogin");
+  }
 
   function goBack() {
     currentCustomer = null; currentStamps = 0;
     document.getElementById("memberInput").value = "";
     document.getElementById("lookupFeedback").textContent = "";
-    show("screenMain");
+    document.getElementById("cardFeedback").textContent = "";
+    showPage("pageMain");
+    switchTab(activeTab);
   }
 
   async function lookupMember() {
@@ -269,6 +272,7 @@
     try {
       const rows = await api("customers?membership_number=eq.LA-" + val + "&select=*");
       if (!rows.length) { fb.textContent = "Member not found."; fb.className = "feedback err"; return; }
+      fb.textContent = "";
       await openCard(rows[0]);
     } catch(e) { fb.textContent = "Error: " + e.message; fb.className = "feedback err"; }
   }
@@ -278,7 +282,7 @@
     const stamps = await api("stamps?customer_id=eq." + customer.id + "&select=id");
     currentStamps = stamps.length;
     renderCard();
-    show("screenCard");
+    showPage("pageCard");
   }
 
   function renderCard() {
@@ -312,7 +316,6 @@
       renderCard();
       fb.textContent = currentStamps >= TOTAL ? "Card complete! Free coffee earned 🎉" : "Stamp added — " + (TOTAL - currentStamps) + " more to go!";
       fb.className = "feedback ok";
-      // Fire auto trigger notification
       fetch("/api/check-triggers", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -353,50 +356,41 @@
   }
 
   async function loadDashboard() {
+    document.getElementById("memberList").innerHTML = '<div style="color:#aaa;font-size:13px;text-align:center;padding:16px;">Loading...</div>';
     try {
       const customers = await api("customers?select=id,name,membership_number,created_at");
       const allStamps = await api("stamps?select=customer_id,added_at");
       const now = new Date();
       const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
       const thirtyDaysAgo = new Date(now - 30 * 24 * 60 * 60 * 1000);
-
       const stampsThisMonth = allStamps.filter(s => new Date(s.added_at) >= monthStart).length;
-
       const stampsByCustomer = {};
       allStamps.forEach(s => { stampsByCustomer[s.customer_id] = (stampsByCustomer[s.customer_id] || 0) + 1; });
-
       const lastVisit = {};
       allStamps.forEach(s => {
         const d = new Date(s.added_at);
         if (!lastVisit[s.customer_id] || d > lastVisit[s.customer_id]) lastVisit[s.customer_id] = d;
       });
-
       const ready = customers.filter(c => (stampsByCustomer[c.id] || 0) >= TOTAL).length;
       const inactive = customers.filter(c => !lastVisit[c.id] || lastVisit[c.id] < thirtyDaysAgo).length;
-
       document.getElementById("statMembers").textContent = customers.length;
       document.getElementById("statStamps").textContent = stampsThisMonth;
       document.getElementById("statReady").textContent = ready;
       document.getElementById("statInactive").textContent = inactive;
-
       const list = document.getElementById("memberList");
       list.innerHTML = "";
+      if (!customers.length) { list.innerHTML = '<div style="color:#aaa;font-size:13px;text-align:center;padding:16px;">No members yet</div>'; return; }
       const sorted = [...customers].sort((a, b) => (stampsByCustomer[b.id] || 0) - (stampsByCustomer[a.id] || 0));
       sorted.forEach(c => {
         const count = stampsByCustomer[c.id] || 0;
         const isInactive = !lastVisit[c.id] || lastVisit[c.id] < thirtyDaysAgo;
         const row = document.createElement("div");
         row.className = "member-row";
-        row.onclick = () => openCard(c);
-        row.innerHTML = `
-          <div>
-            <div class="member-row-name">${c.name || "—"} ${isInactive ? '<span class="inactive-badge">Inactive</span>' : ''}</div>
-            <div class="member-row-id">${c.membership_number}</div>
-          </div>
-          <span class="member-row-stamps ${count >= TOTAL ? 'full' : ''}">${count} stamp${count !== 1 ? 's' : ''}</span>`;
+        row.onclick = () => { activeTab = "Stamps"; openCard(c); };
+        row.innerHTML = `<div><div class="member-row-name">${c.name || "—"}${isInactive ? '<span class="inactive-badge">Inactive</span>' : ''}</div><div class="member-row-id">${c.membership_number}</div></div><span class="member-row-stamps ${count >= TOTAL ? 'full' : ''}">${count} stamp${count !== 1 ? 's' : ''}</span>`;
         list.appendChild(row);
       });
-    } catch(e) { console.error(e); }
+    } catch(e) { document.getElementById("memberList").innerHTML = '<div style="color:#D85A30;font-size:13px;text-align:center;padding:16px;">Error loading data</div>'; }
   }
 
   async function sendBroadcast() {
@@ -413,7 +407,7 @@
         body: JSON.stringify({ subscriptions: subs.map(s => s.subscription), message: msg })
       });
       const data = await res.json();
-      fb.textContent = `Sent to ${data.sent} member${data.sent !== 1 ? 's' : ''}! 🎉`;
+      fb.textContent = "Sent to " + data.sent + " member" + (data.sent !== 1 ? "s" : "") + "! 🎉";
       fb.className = "feedback ok";
       document.getElementById("broadcastMsg").value = "";
     } catch(e) { fb.textContent = "Error: " + e.message; fb.className = "feedback err"; }
